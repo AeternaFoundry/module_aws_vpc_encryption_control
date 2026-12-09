@@ -13,5 +13,14 @@ resource "aws_vpc_encryption_control" "vpc_encryption_controls" {
   virtual_private_gateway_exclusion      = each.value.virtual_private_gateway_exclusion
   vpc_lattice_exclusion                  = each.value.vpc_lattice_exclusion
   vpc_peering_exclusion                  = each.value.vpc_peering_exclusion
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

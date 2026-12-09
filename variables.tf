@@ -15,6 +15,10 @@ Optional:
     - virtual_private_gateway_exclusion
     - vpc_lattice_exclusion
     - vpc_peering_exclusion
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -30,6 +34,11 @@ EOT
     virtual_private_gateway_exclusion      = optional(string)
     vpc_lattice_exclusion                  = optional(string)
     vpc_peering_exclusion                  = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
